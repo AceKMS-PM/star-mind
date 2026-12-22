@@ -95,4 +95,4 @@ Projection:     épuisé dans ~9 jours à ce rythme (fenêtre: 28j)
 
 ---
 
-**Liens :** [[monitoring]] · [[error-budget]]
+**Liens :** [[monitoring]] · [[error-budget]] · [[01-metriques-golden-signals|Grafana + Prometheus §1]]

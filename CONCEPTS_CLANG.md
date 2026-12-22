@@ -1,6 +1,7 @@
 # Concepts C / Clang — Notes de synthèse (pendant de CONCEPTS_RUST.md)
 
-Ce document est le pendant C/Clang de `CONCEPTS_RUST.md`. Contrairement à celui-ci,
+Ce document est le pendant C/Clang de la fiche Rust (sommaire :
+`CONCEPTS_RUST.md`, notes par concept dans `Rust/`). Contrairement à celui-ci,
 il n'est pas né d'un projet concret — c'est un point de départ pour apprendre le C,
 écrit pour quelqu'un qui connaît déjà Rust mais découvre le C. Chaque section
 essaie d'expliquer *pourquoi* avant *comment*, et de faire le pont avec l'équivalent
@@ -91,7 +92,7 @@ comportement de macro surprend) : `clang -E main.c | less`.
 ## 3. Headers (`.h`) vs sources (`.c`) — déclaration vs définition
 
 C n'a pas de système de modules comme Rust (`mod`, `pub`, `use` — voir
-CONCEPTS_RUST.md §4). À la place, une convention manuelle en deux fichiers :
+[[08-modules|Rust §8]]). À la place, une convention manuelle en deux fichiers :
 
 - `.h` (header) : **déclare** ce qui existe — signatures de fonctions,
   définitions de `struct`, `extern`. Un header ne contient (en général)
@@ -179,7 +180,7 @@ compilateur fait le calcul pour toi en fonction du type pointé.
 
 En Rust, l'absence de valeur se modélise avec `Option<T>` : `None` est un
 état explicite que le compilateur t'oblige à gérer (`match`, `?`, `.ok_or()`
-— voir CONCEPTS_RUST.md §12). En C, `NULL` est juste la valeur `0` utilisée
+— voir [[12-ok-or|Rust §12]]). En C, `NULL` est juste la valeur `0` utilisée
 par convention pour dire "ce pointeur ne pointe vers rien de valide". Rien
 n'empêche de l'utiliser par erreur :
 
@@ -404,7 +405,7 @@ Plus `-Wall -Wextra`, `clang-tidy`, et `scan-build` en amont.
 ## 10. Gestion des erreurs — pas de `Result`, code de retour + `errno`
 
 En Rust, `Result<T, E>` force le compilateur à t'obliger de gérer l'erreur
-avant d'accéder à la valeur (voir CONCEPTS_RUST.md §1). En C, il n'existe
+avant d'accéder à la valeur (voir [[05-erreurs-result|Rust §5]]). En C, il n'existe
 aucun mécanisme comparable imposé par le langage — juste une **convention**
 que chaque fonction/librairie choisit d'appliquer (ou pas) :
 
@@ -498,5 +499,5 @@ enum Status { OK = 0, NOT_FOUND = 1, DB_ERROR = 2 };
 ---
 
 *À compléter au fil du premier projet C réel — ajoute ici chaque nouveau
-piège concrètement rencontré (comme dans CONCEPTS_RUST.md), pas seulement
+piège concrètement rencontré (comme dans les notes Rust de `Rust/`), pas seulement
 la théorie.*

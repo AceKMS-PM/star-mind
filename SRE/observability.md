@@ -317,4 +317,4 @@ Code instrumenté (§12.1)
 
 ---
 
-**Liens :** [[monitoring]] · [[dashboard]]
+**Liens :** [[monitoring]] · [[dashboard]] · [[01-metriques-golden-signals|Grafana + Prometheus §1]]

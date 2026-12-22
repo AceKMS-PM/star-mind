@@ -54,6 +54,8 @@ tags: [sre, monitoring, alerting, golden-signals, kodecloud]
 
 Les **4 golden signals** (Google SRE) sont les métriques à surveiller sur **tout service orienté utilisateur**. Elles mesurent des **symptômes**, pas des causes.
 
+Mise en œuvre Prometheus/Grafana (métriques, PromQL, rangées du dashboard) : [[01-metriques-golden-signals|Grafana + Prometheus §1]].
+
 ### 7.1 Latency — le temps de réponse
 
 **Définition :** le temps nécessaire pour servir une requête, **vu de l'utilisateur**.
